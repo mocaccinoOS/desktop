@@ -1,16 +1,19 @@
 category: "layers"
 name: "cinnamon"
-version: 6.6.9+8
+version: 6.6.9+9
 uri:
   - https://github.com/linuxmint/cinnamon-desktop
 license: "GPL-2+ FDL-1.1+ LGPL-2+"
 description: "A fork of GNOME Shell with layout similar to GNOME 2"
 labels:
   emerge.jobs: "3"
-  emerge.packages: "app-accessibility/caribou app-editors/xed::guru app-text/xreader::mocaccino-overlay dev-libs/libtimezonemap dev-python/pexpect dev-python/ptyprocess dev-python/python3-xapp dev-python/python-pam gnome-extra/cinnamon gnome-extra/cinnamon-control-center gnome-extra/cinnamon-desktop gnome-extra/cinnamon-menus gnome-extra/cinnamon-screensaver gnome-extra/cinnamon-session gnome-extra/cinnamon-settings-daemon gnome-extra/cinnamon-spices-extensions gnome-extra/cjs gnome-extra/cinnamon-translations gnome-extra/nemo sys-apps/xdg-desktop-portal-xapp x11-misc/pix x11-terms/gnome-terminal::gentoo x11-themes/xapp-symbolic-icon-theme x11-wm/muffin"
+  emerge.packages: "app-accessibility/caribou app-editors/xed::guru dev-libs/libtimezonemap dev-python/pexpect dev-python/ptyprocess dev-python/python3-xapp dev-python/python-pam gnome-extra/cinnamon gnome-extra/cinnamon-control-center gnome-extra/cinnamon-desktop gnome-extra/cinnamon-menus gnome-extra/cinnamon-screensaver gnome-extra/cinnamon-session gnome-extra/cinnamon-settings-daemon gnome-extra/cinnamon-spices-extensions gnome-extra/cjs gnome-extra/cinnamon-translations gnome-extra/nemo sys-apps/xdg-desktop-portal-xapp x11-misc/pix x11-terms/gnome-terminal::gentoo x11-wm/muffin"
 requires:
   - category: "layers"
     name: "gnome-common"
+    version: ">=0"
+  - category: "themes"
+    name: "xapp-symbolic-icon-theme"
     version: ">=0"
 provides:
   - name: caribou
@@ -18,9 +21,6 @@ provides:
     version: '>=0'
   - name: xed
     category: app-editors
-    version: '>=0'
-  - name: xreader
-    category: app-text
     version: '>=0'
   - name: libtimezonemap
     category: dev-libs
@@ -86,9 +86,6 @@ provides:
     category: x11-themes
     version: '>=0'
   - name: gnome-themes-standard
-    category: x11-themes
-    version: '>=0'
-  - name: xapp-symbolic-icon-theme
     category: x11-themes
     version: '>=0'
   - name: muffin
