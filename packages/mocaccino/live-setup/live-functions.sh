@@ -152,16 +152,18 @@ setup_live_user() {
         # setting sudoers file
         [ -e /etc/sudoers ] && grep -q -F ${live_user} /etc/sudoers || echo "${live_user} ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
-        # Trust Installer.desktop on XFCE live sessions
-        if [ -f "/usr/share/xsessions/xfce.desktop" ] && [ -f "/home/${live_user}/Desktop/Installer.desktop" ]; then
-            local desktop_file="/home/${live_user}/Desktop/Installer.desktop"
-            local checksum
-            chmod +x "${desktop_file}"
-            checksum="$(sha256sum "${desktop_file}" | awk '{print $1}')"
-            chown "${live_user}:root" "${desktop_file}"
-            if systemd_running; then
-                su - "${live_user}" -c "dbus-run-session gio set -t string '${desktop_file}' metadata::xfce-exe-checksum '${checksum}'" || true
-            fi
+        # Trust desktop launchers on XFCE live sessions (Thunar/xfdesktop 4.18+)
+        if [ -f "/usr/share/xsessions/xfce.desktop" ] && [ -d "/home/${live_user}/Desktop" ]; then
+            chown -R "${live_user}:root" "/home/${live_user}/Desktop"
+            for desktop_file in "/home/${live_user}/Desktop"/*.desktop; do
+                [ -f "${desktop_file}" ] || continue
+                chmod +x "${desktop_file}"
+                local checksum
+                checksum="$(sha256sum "${desktop_file}" | awk '{print $1}')"
+                if systemd_running; then
+                    su - "${live_user}" -c "dbus-run-session gio set -t string '${desktop_file}' metadata::xfce-exe-checksum '${checksum}'" || true
+                fi
+            done
         fi
 
         # ==============================================================================
