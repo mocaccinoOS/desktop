@@ -9,7 +9,6 @@ steps:
 - mkdir -p /usr/share/applications
 - cp mocaccino-manual.desktop /usr/share/applications/mocaccino-manual.desktop
 
-# Seed desktop icon for new/live users
+# Seed desktop icon for new/live users (symlinked so XFCE trusts it)
 - mkdir -p /etc/skel/Desktop
-- cp mocaccino-manual.desktop /etc/skel/Desktop/MocaccinoOS\ Manual.desktop
-- chmod +x /etc/skel/Desktop/MocaccinoOS\ Manual.desktop
+- ln -sf /usr/share/applications/mocaccino-manual.desktop /etc/skel/Desktop/MocaccinoOS\ Manual.desktop
