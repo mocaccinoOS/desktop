@@ -17,7 +17,7 @@ prelude:
 # Add custom ebuild for cinnamon-spices-extensions
 - mkdir -p /var/db/repos/gentoo/gnome-extra/cinnamon-spices-extensions && cp ebuilds/cinnamon-spices-extensions-9999.ebuild /var/db/repos/gentoo/gnome-extra/cinnamon-spices-extensions/cinnamon-spices-extensions-9999.ebuild
 - ebuild /var/db/repos/gentoo/gnome-extra/cinnamon-spices-extensions/cinnamon-spices-extensions-9999.ebuild manifest
-- emerge -1 x11-themes/gnome-themes-standard x11-themes/adwaita-icon-theme
+- emerge -1 x11-themes/gnome-themes-standard x11-themes/adwaita-icon-theme x11-themes/xapp-symbolic-icon-theme
 {{ template "portage_prelude_build_gentoo_binary" . }}
 {{ template "pkglist_begin" . }}
 steps:
