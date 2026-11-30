@@ -8,7 +8,7 @@ description: "Document viewer for the X-Apps project"
 labels:
   emerge.jobs: "1"
   emerge.packages: >-
-    app-arch/xarchiver
+    app-text/xreader::mocaccino-overlay
   description: "Document viewer for the X-Apps project"
 provides:
   - name: xreader
