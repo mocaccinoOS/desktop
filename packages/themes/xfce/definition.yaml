@@ -1,6 +1,6 @@
 category: "themes"
 name: "xfce"
-version: 26.03+3
+version: "26.12"
 labels:
 requires:
   - category: "layers"

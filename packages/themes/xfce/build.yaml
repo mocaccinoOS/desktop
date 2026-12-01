@@ -2,4 +2,4 @@ image: "alpine"
 prelude:
 steps:
 - mkdir -p /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/ && cp -r files/* /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/
-- cp mimeapps.list /etc/skel/.config/
+- mkdir -p /etc/xdg && cp /files/xfce-mimeapps.list /etc/xdg/xfce-mimeapps.list
