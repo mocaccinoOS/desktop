@@ -372,8 +372,10 @@ prepare() {
         systemctl enable "sddm"
     fi
 
-    if [ -f "/usr/share/xsessions/gnome.desktop" ]; then
-        setup_default_xsession "gnome"
+    if [ -f "/usr/share/wayland-sessions/gnome.desktop" ] || [ -f "/usr/share/xsessions/gnome.desktop" ]; then
+        if [ -f "/usr/share/xsessions/gnome.desktop" ]; then
+            setup_default_xsession "gnome"
+        fi
         systemctl enable "gdm"
     fi
 
