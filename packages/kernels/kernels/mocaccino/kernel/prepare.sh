@@ -14,7 +14,7 @@ cp -rfv mocaccino-$ARCH.config ${KERNEL_TYPE}/.config
 
 # Fetch and apply Gentoo kernel patches
 echo "Fetching and applying Gentoo kernel patches for version ${PACKAGE_VERSION}..."
-bash fetch-gentoo-patches.sh
+# bash fetch-gentoo-patches.sh
 
 cd ${KERNEL_TYPE}
 
