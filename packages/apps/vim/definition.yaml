@@ -1,6 +1,6 @@
 category: "apps"
 name: "vim"
-version: 9.2.1202+2
+version: "9.2.1275"
 uri:
   - https://github.com/vim/vim
 license: "vim"
