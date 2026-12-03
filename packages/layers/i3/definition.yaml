@@ -1,6 +1,6 @@
 category: "layers"
 name: "i3"
-version: 4.25.1+17
+version: 4.25.1+18
 uri:
   - https://i3wm.org
 license: "BSD"
