@@ -3,12 +3,12 @@
 =cosmic-base/cosmic-app-library-1.12.0 ~amd64
 =cosmic-base/cosmic-bg-1.12.0 ~amd64
 =cosmic-base/cosmic-comp-1.12.0 ~amd64
-=cosmic-base/cosmic-edit-1.12.0 ~amd64
+=cosmic-base/cosmic-edit-1.12.0-r1 ~amd64
 =cosmic-base/cosmic-files-1.12.0 ~amd64
-=cosmic-base/cosmic-greeter-1.12.0 ~amd64
+=cosmic-base/cosmic-greeter-1.12.0-r1 ~amd64
 =cosmic-base/cosmic-icons-1.12.0 ~amd64
 =cosmic-base/cosmic-idle-1.12.0 ~amd64
-=cosmic-base/cosmic-initial-setup-1.12.0 ~amd64
+=cosmic-base/cosmic-initial-setup-1.12.0-r1 ~amd64
 =cosmic-base/cosmic-launcher-1.12.0 ~amd64
 =cosmic-base/cosmic-meta-1.12.0-r1 ~amd64
 =cosmic-base/cosmic-monitor-1.12.0 ~amd64
@@ -26,7 +26,7 @@
 =cosmic-base/cosmic-store-1.12.0 ~amd64
 =cosmic-base/cosmic-term-1.12.0 ~amd64
 =cosmic-base/cosmic-viewer-1.12.0 ~amd64
-=cosmic-base/cosmic-wallpapers-1.12.0 ~amd64
+=cosmic-base/cosmic-wallpapers-1.12.0-r1 ~amd64
 =cosmic-base/cosmic-workspaces-epoch-1.12.0 ~amd64
 =cosmic-base/pop-appstream-data-9999 ~amd64
 =cosmic-base/pop-fonts-9999 ~amd64
