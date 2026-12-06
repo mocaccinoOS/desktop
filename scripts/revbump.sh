@@ -14,10 +14,12 @@ PKG_LIST=$(luet tree pkglist -o json 2>/dev/null || true)
 # Paths to ignore for revbump
 IGNORED_PATHS=(
     "packages/apps/edgevpn-gui"
+    "packages/apps/epic-games-launcher"
     "packages/apps/fyneterm"
     "packages/apps/golauncher"
     "packages/apps/luet_pm_gui"
     "packages/apps/mos-updater"
+    "packages/apps/neofetch"
     "packages/apps/nodejs"
     "packages/apps/vajo"
     "packages/apps/vm-curator"
