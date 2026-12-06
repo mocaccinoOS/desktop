@@ -13,8 +13,9 @@ mv ${KERNEL_TYPE}-${PACKAGE_VERSION} ${KERNEL_TYPE}
 cp -rfv mocaccino-$ARCH.config ${KERNEL_TYPE}/.config
 
 # Fetch and apply Gentoo kernel patches
+# Remove experimental patches (5xxx series) by setting ENABLE_EXPERIMENTAL_PATCHES to false
 echo "Fetching and applying Gentoo kernel patches for version ${PACKAGE_VERSION}..."
-# bash fetch-gentoo-patches.sh
+ENABLE_EXPERIMENTAL_PATCHES=true bash fetch-gentoo-patches.sh
 
 cd ${KERNEL_TYPE}
 
