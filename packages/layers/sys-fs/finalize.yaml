@@ -9,3 +9,5 @@ install:
 - "mos config-update update --interactive=false -p /etc/tpm2-tss/fapi-profiles 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
 # Automerge fapi-config.json (only this file)
 - for f in /etc/tpm2-tss/._cfg????_fapi-config.json; do if [ -f "$f" ]; then mv -f "$f" /etc/tpm2-tss/fapi-config.json; fi; done
+# Automerge the shipped openvpn init script (only this file, never the whole init.d)
+- for f in /etc/init.d/._cfg????_openvpn; do if [ -f "$f" ]; then mv -f "$f" /etc/init.d/openvpn; fi; done
