@@ -1,5 +1,5 @@
 app-cdr/xfburn gstreamer
 xfce-base/thunar thumbnail udisks
+xfce-base/tumbler gstreamer
 xfce-base/xfdesktop thunar-vfs
 xfce-base/xfwm4 xcomposite
-xfce-extra/tumbler gstreamer
