@@ -3,3 +3,5 @@ install:
 - ldconfig
 # Automerge the shipped vte profile.d snippet (only vte-*.sh, never the whole profile.d)
 - for f in /etc/profile.d/._cfg????_vte-*.sh; do if [ -f "$f" ]; then mv -f "$f" "/etc/profile.d/$(basename "$f" | cut -c10-)"; fi; done
+# Automerge the shipped xdg autostart entries (user overrides live in ~/.config/autostart)
+- "mos config-update update --interactive=false -p /etc/xdg/autostart 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"

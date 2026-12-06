@@ -3,4 +3,6 @@ install:
 - gtk-update-icon-cache -q -t -f /usr/share/icons/Adwaita
 - gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor
 - gtk-update-icon-cache -q -t -f /usr/share/icons/mate
+# Automerge the shipped xdg autostart entries (user overrides live in ~/.config/autostart)
+- "mos config-update update --interactive=false -p /etc/xdg/autostart 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
 - ldconfig

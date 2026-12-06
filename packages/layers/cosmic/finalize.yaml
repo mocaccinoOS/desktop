@@ -2,3 +2,5 @@ install:
   - |
     # Ensure cosmic-greeter has shadow entry for PAM authentication
     getent shadow cosmic-greeter >/dev/null 2>&1 || passwd -l cosmic-greeter 2>/dev/null || true
+  # Automerge the shipped xdg autostart entries (user overrides live in ~/.config/autostart)
+  - "mos config-update update --interactive=false -p /etc/xdg/autostart 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
