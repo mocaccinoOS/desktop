@@ -1,2 +1,4 @@
 install:
+- mkdir -p /etc/ssl/certs/java
+- if command -v update-ca-certificates >/dev/null 2>&1; then update-ca-certificates >/dev/null 2>&1; fi
 - ldconfig
