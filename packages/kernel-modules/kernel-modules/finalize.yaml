@@ -1,6 +1,6 @@
 install:
 {{ if index .Values.labels "lts.kernel" }}
-- depmod -a 6.18.66-mocaccino
+- depmod -a 6.18.67-mocaccino
 {{ else }}
 - depmod -a 7.3.8-mocaccino
 {{ end }}
