@@ -1,0 +1,42 @@
+name: Check no downgrade
+
+on:
+  pull_request:
+  push:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: ${{ github.base_ref }}
+      BEFORE_SHA: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch base branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags origin \
+            "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+
+      - name: Reject version downgrades
+        shell: bash
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            base="origin/${BASE_REF}"
+          else
+            base="${BEFORE_SHA}"
+          fi
+
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            echo "No base commit to compare against; nothing to check."
+            exit 0
+          fi
+
+          ./scripts/check_no_downgrade.py "$base" HEAD
