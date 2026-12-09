@@ -64,7 +64,11 @@ repository/extra:
 repository/commons:
 	git clone -b master --single-branch https://github.com/mocaccinoos/os-commons $(ROOT_DIR)/repository/commons
 
-validate: repository repository/luet repository/extra repository/commons
+.PHONY: check-no-downgrade
+check-no-downgrade:
+	./scripts/check_no_downgrade.py
+
+validate: check-no-downgrade repository repository/luet repository/extra repository/commons
 	$(LUET) tree validate --tree $(ROOT_DIR)/repository --tree $(TREE) $(VALIDATE_OPTIONS)
 
 .PHONY: create-repo
