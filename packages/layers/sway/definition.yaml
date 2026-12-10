@@ -1,6 +1,6 @@
 category: "layers"
 name: "sway"
-version: "1.12-r2"
+version: 1.12-r2+1
 uri:
   - https://swaywm.org
 license: "MIT"
