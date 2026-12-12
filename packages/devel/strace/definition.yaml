@@ -1,0 +1,19 @@
+category: "devel"
+name: "strace"
+version: "7.3"
+uri:
+  - https://strace.io
+license: "LGPL-2.1+"
+description: "Useful diagnostic, instructional, and debugging tool"
+labels:
+  emerge.jobs: "1"
+  emerge.packages: >-
+    dev-debug/strace
+requires:
+  - category: "layers"
+    name: "system-x"
+    version: ">=0"
+provides:
+  - category: "dev-debug"
+    name: "strace"
+    version: ">=0"
