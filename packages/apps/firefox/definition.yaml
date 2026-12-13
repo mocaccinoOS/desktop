@@ -1,6 +1,6 @@
 category: "apps"
 name: "firefox"
-version: 153.9.0+1
+version: 153.9.0+2
 uri:
   - https://www.mozilla.com/firefox
 license: "MPL-2.0 GPL-2 LGPL-2.1"
@@ -8,10 +8,13 @@ description: "Firefox Web Browser"
 labels:
   emerge.jobs: "1"
   emerge.packages: >-
-    www-client/firefox
+    www-client/firefox www-client/firefox-l10n
   appstream.id: "org.mozilla.firefox"
 provides:
   - name: firefox
+    category: www-client
+    version: '>=0'
+  - name: firefox-l10n
     category: www-client
     version: '>=0'
 requires:
