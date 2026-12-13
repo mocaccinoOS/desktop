@@ -29,83 +29,69 @@ setup_desktop() {
 
 setup_keymap() {
     local keymap_toset=
-    local keymap_toset_model=
+    local console_keymap=
 
     for word in ${CMDLINE}; do
         case ${word} in
-            console-setup/layoutcode=*)
-                keymap_toset="${word/*=}"
-                ;;
-            console-setup/modelcode=*)
-                keymap_toset_model="-${word/*=}"
-                ;;
-            KEYMAP=*)
-                keymap_toset="${word/*=}"
-                ;;
-            keymap=*)
-                keymap_toset="${word/*=}"
-                ;;
-            vconsole.keymap=*)
-                keymap_toset="${word/*=}"
-                ;;
-            vconsole.keymap.model=*)
-                keymap_toset_model="-${word/*=}"
+            (console-setup/layoutcode=*|KEYMAP=*|keymap=*|vconsole.keymap=*)
+                keymap_toset="${word#*=}"
                 ;;
         esac
     done
 
-    if [ -n "${keymap_toset}" ]; then
-        aggregated_keymap="${keymap_toset}${keymap_toset_model}"
-        echo "${aggregated_keymap}" > "/home/${LIVE_USER}/.Xkbmap"
-        /sbin/keyboard-setup-2 "${aggregated_keymap}" all &> /dev/null
-        if [ "${?}" = "0" ]; then
-            openrc_running && /etc/init.d/keymaps restart --nodeps
-            # systemd not needed here, this script runs before vconsole-setup
-        fi
-    fi
+    [ -n "${keymap_toset}" ] || return 0
+
+    # The console uses different names than XKB for some layouts
+    case ${keymap_toset} in
+        (br)    console_keymap="br-abnt2" ;;
+        (latam) console_keymap="la-latin1" ;;
+        (jp)    console_keymap="jp106" ;;
+        (*)     console_keymap="${keymap_toset}" ;;
+    esac
+
+    printf 'KEYMAP=%s\nXKBLAYOUT=%s\n' \
+        "${console_keymap}" "${keymap_toset}" > /etc/vconsole.conf
+
+    mkdir -p /etc/X11/xorg.conf.d
+    cat > /etc/X11/xorg.conf.d/00-keyboard.conf <<XKB
+Section "InputClass"
+    Identifier "system-keyboard"
+    MatchIsKeyboard "on"
+    Option "XkbLayout" "${keymap_toset}"
+EndSection
+XKB
 }
 
 setup_locale() {
+    local lang_toset=
+
     for word in ${CMDLINE}; do
         case ${word} in
-            locale=*)
-                lang_toset="${word/*=}"
-                ;;
-            LANG=*)
-                lang_toset="${word/*=}"
-                ;;
-            lang=*)
-                lang_toset="${word/*=}"
+            (locale=*|LANG=*|lang=*)
+                lang_toset="${word#*=}"
                 ;;
         esac
     done
-    if [ -n "${lang_toset}" ]; then
-        files=(
-            "/etc/env.d/02locale"
-            "/etc/locale.conf"
-        )
-        for path in "${files[@]}"; do
-            if [ -e "$path" ]; then
-                sed -i "s/^LC_ALL=.*/LC_ALL=${lang_toset}.UTF-8/g" \
-                    "${path}"
-                sed -i "s/^LANG=.*/LANG=${lang_toset}.UTF-8/g" "${path}"
-                sed -i "s/^LANGUAGE=.*/LANGUAGE=${lang_toset}.UTF-8/g" \
-                    "${path}"
-            else
-                echo "LC_ALL=${lang_toset}.UTF-8" > "${path}"
-                echo "LANG=${lang_toset}.UTF-8" >> "${path}"
-                echo "LANGUAGE=${lang_toset}.UTF-8" >> "${path}"
-            fi
-        done
 
-        sed -i "s/^export LC_ALL=.*/export LC_ALL=${lang_toset}.UTF-8/g" \
-            "/etc/profile.env"
-        sed -i "s/^export LANG=.*/export LANG=${lang_toset}.UTF-8/g" \
-            "/etc/profile.env"
-        sed -i "s/^export LANGUAGE=.*/export LANGUAGE=${lang_toset}.UTF-8/g" \
-            "/etc/profile.env"
+    [ -n "${lang_toset}" ] || return 0
 
+    local name="${lang_toset%%.*}"
+    local locale="${name}.UTF-8"
+
+    # Generate the locale if the image does not ship it
+    if ! locale -a | grep -qix "${name}.utf8"; then
+        localedef -i "${name}" -f UTF-8 "${locale}"
     fi
+
+    # No LC_ALL: it would override every other locale setting
+    local path
+    for path in /etc/env.d/02locale /etc/locale.conf; do
+        printf 'LANG=%s\nLANGUAGE=%s:en\n' "${locale}" "${name}" > "${path}"
+    done
+
+    sed -i '/^export \(LC_ALL\|LANG\|LANGUAGE\)=/d' /etc/profile.env
+    printf "export LANG='%s'\nexport LANGUAGE='%s:en'\n" \
+        "${locale}" "${name}" >> /etc/profile.env
 }
 
 
