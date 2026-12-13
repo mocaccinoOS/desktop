@@ -1,6 +1,6 @@
 category: mocaccino
 name: live-setup
-version: 26.12+6
+version: 26.12+7
 
 requires:
 - name: "yip"
@@ -10,9 +10,6 @@ requires:
   category: "utils"
   version: ">=0"
 - name: "intel_arc_compat"
-  category: "mocaccino"
-  version: ">=0"
-- name: "xorg_fallback"
   category: "mocaccino"
   version: ">=0"
 - name: "enable_flathub"
