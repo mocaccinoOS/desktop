@@ -1,6 +1,6 @@
 category: "themes"
 name: "gnome"
-version: "0.2"
+version: "26.12"
 dashtoclock: "v62"
 requires:
 - category: "layers"
@@ -11,7 +11,4 @@ requires:
   version: ">=0"
 - name: "tela-icon-theme"
   category: "themes"
-  version: ">=0"
-- category: "gnome-themes"
-  name: "plano"
   version: ">=0"
