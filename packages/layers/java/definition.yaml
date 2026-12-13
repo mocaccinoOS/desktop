@@ -7,7 +7,7 @@ license: "GPL-2-with-classpath-exception"
 description: "Provides the OpenJDK 21 Development Kit (JDK) and Runtime Environment (JRE), alongside Java configuration and management tools"
 labels:
   emerge.jobs: "3"
-  emerge.packages: "app-eselect/eselect-java dev-java/java-config dev-java/openjdk-jre-bin dev-java/openjdk-bin virtual/jre virtual/jdk"
+  emerge.packages: "app-eselect/eselect-java dev-java/java-config dev-java/openjdk-jre-bin dev-java/openjdk-bin net-libs/libnet virtual/jre virtual/jdk"
 provides:
   - name: eselect-java
     category: app-eselect
@@ -20,6 +20,9 @@ provides:
     version: '>=0'
   - name: openjdk-jre-bin
     category: dev-java
+    version: '>=0'
+  - name: libnet
+    category: net-libs
     version: '>=0'
   - name: jdk
     category: virtual
