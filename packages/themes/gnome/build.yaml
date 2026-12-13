@@ -16,7 +16,7 @@ steps:
 - cd dash-to-panel@jderose9.github.com && unzip dash-to-panel@jderose9.github.com_{{.Values.dashtoclock}}.zip && rm dash-to-panel@jderose9.github.com_{{.Values.dashtoclock}}.zip
 - mv dash-to-panel@jderose9.github.com /package/usr/share/gnome-shell/extensions
 
-- cp -rf user /package/etc/dconf/profile/
-- cp -rf cursor /package/etc/dconf/db/local.d/00-cursor
-- cp -rf extensions /package/etc/dconf/db/local.d/00-extensions
-- cp -rf mocaccino /package/etc/dconf/db/local.d/01-mocaccino
+- cp -rf files/user /package/etc/dconf/profile/
+- cp -rf files/cursor /package/etc/dconf/db/local.d/00-cursor
+- cp -rf files/extensions /package/etc/dconf/db/local.d/00-extensions
+- cp -rf files/mocaccino /package/etc/dconf/db/local.d/01-mocaccino
