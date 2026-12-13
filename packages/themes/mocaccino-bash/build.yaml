@@ -1,0 +1,9 @@
+image: "alpine"
+
+package_dir: /mocaccino-bash
+
+prelude:
+  - mkdir -p /mocaccino-bash/etc/bash/bashrc.d
+
+steps:
+  - install -m 0644 files/90-mocaccino-colors.bash /mocaccino-bash/etc/bash/bashrc.d/
