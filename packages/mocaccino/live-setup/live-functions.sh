@@ -202,6 +202,23 @@ setup_vt_autologin() {
     systemctl restart getty@tty1
 }
 
+setup_xorg_fallback() {
+    local FBDEV_CONF="/etc/X11/xorg.conf.d/99-fbdev.conf"
+
+    if grep -qw "nomodeset" /proc/cmdline; then
+        mkdir -p /etc/X11/xorg.conf.d
+        cat << 'EOF' > "$FBDEV_CONF"
+Section "Device"
+  Identifier "Fallback"
+  Driver "fbdev"
+EndSection
+EOF
+    else
+        rm -f "$FBDEV_CONF"
+    fi
+}
+
+
 setup_desktop_session() {
     local usr="${1}"
     local sess="${2}"
@@ -385,4 +402,5 @@ prepare() {
     fi
 
     setup_networkmanager
+    setup_xorg_fallback
 }
