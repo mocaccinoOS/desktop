@@ -1,0 +1,2 @@
+# Keep 1.33.x masked many problems on live at least.
+>x11-misc/lightdm-1.32.0-r5
