@@ -183,19 +183,6 @@ setup_live_user() {
 }
 
 setup_vt_autologin() {
-    cp /lib/systemd/system/getty@.service \
-        /etc/systemd/system/autologin@.service
-    sed -i "/^ExecStart=/ s:/sbin/agetty:/sbin/agetty --autologin root:g" \
-        /lib/systemd/system/getty@.service
-    sed -i "/^ExecStart=/ s:-o.*--noclear::g" \
-        /lib/systemd/system/getty@.service
-
-    systemctl daemon-reload
-
-    # Do not restart getty@tty1 if a graphical DM is present.
-    # cosmic-greeter declares Conflicts=getty@tty1.service, so restarting
-    # getty would stop the greeter before it can start. The same race
-    # applies to other DMs, so skip for all of them.
     if [ -f "$COSMIC_GREETER_FILE" ] || \
        [ -f "$SDDM_FILE" ] || \
        [ -f "$LIGHTDM_FILE" ] || \
@@ -204,6 +191,14 @@ setup_vt_autologin() {
         return 0
     fi
 
+    cp /lib/systemd/system/getty@.service \
+        /etc/systemd/system/autologin@.service
+    sed -i "/^ExecStart=/ s:/sbin/agetty:/sbin/agetty --autologin root:g" \
+        /lib/systemd/system/getty@.service
+    sed -i "/^ExecStart=/ s:-o.*--noclear::g" \
+        /lib/systemd/system/getty@.service
+
+    systemctl daemon-reload
     systemctl restart getty@tty1
 }
 
