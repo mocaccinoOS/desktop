@@ -1,0 +1,7 @@
+category: "themes"
+name: "mocaccino-bash"
+version: "26.12"
+uri:
+  - https://mocaccino.org
+license: "GPL-3"
+description: "MocaccinoOS colors for Bash and ls"
