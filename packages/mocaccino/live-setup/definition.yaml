@@ -1,6 +1,6 @@
 name: live-setup
 category: mocaccino
-version: 26.12+3
+version: 26.12+4
 
 requires:
 - name: "yip"
