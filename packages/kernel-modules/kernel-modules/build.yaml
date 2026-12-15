@@ -6,6 +6,11 @@ excludes:
 env:
 {{ template "portage_env" . }}
 prelude:
+{{ if contains "logitech-trueforce" .Values.name }}
+- emerge -1 app-eselect/eselect-repository
+- eselect repository enable mocaccino-overlay
+- emaint sync -r mocaccino-overlay
+{{- end}}
 {{ if contains "openrazer" .Values.name }}
 - emerge -1 x11-misc/xdotool
 {{- end}}
