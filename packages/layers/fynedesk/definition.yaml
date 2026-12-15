@@ -1,6 +1,6 @@
 category: "layers"
 name: "fynedesk"
-version: 0.4.0+104
+version: 0.4.0+105
 golang_version: "1.19.13"
 arch: "amd64"
 requires:
