@@ -152,7 +152,7 @@ packages:
         version: ">=0"
   - category: "kernel-modules"
     name: "virtualbox-guest-additions-lts"
-    version: 7.2.22+1
+    version: 7.2.18+15
     uri:
       - https://www.virtualbox.org
     license: "GPL-3 LGPL-2.1+ MIT"
@@ -193,7 +193,7 @@ packages:
         version: ">=0"
   - category: "kernel-modules"
     name: "virtualbox-modules-lts"
-    version: 7.2.22+1
+    version: 7.2.18+15
     uri:
       - https://www.virtualbox.org
     license: "GPL-3"
