@@ -337,6 +337,32 @@ packages:
         name: "X"
         version: ">=0"
   - category: "kernel-modules"
+    name: "logitech-trueforce-modules-lts"
+    version: "0.42.6"
+    uri:
+      - https://github.com/mescon/logitech-trueforce-linux-driver
+    license: "GPL-2"
+    description: "Kernel modules for Logitech TrueForce wheels (RS50, G PRO, G923)"
+    lts: true
+    labels:
+      emerge.jobs: "3"
+      lts.kernel: "true"
+    emerge:
+      jobs: "3"
+      packages:
+        - games-util/logitech-trueforce-modules
+    provides:
+      - name: logitech-trueforce-modules
+        category: games-util
+        version: ">=0"
+    requires:
+      - name: mocaccino-lts-full
+        category: kernel
+        version: ">=0"
+      - category: "layers"
+        name: "X"
+        version: ">=0"
+  - category: "kernel-modules"
     name: "openrazer"
     version: "3.12.5"
     uri:
