@@ -1,2 +1,69 @@
-# Can be removed next cycle
-=x11-libs/libfm-qt-2.5.0 ~amd64
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-meta-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-qtplugin-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[admin]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-admin-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-session-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[terminal]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=x11-terms/qterminal-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-config-2.5.1 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[screenshot]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=x11-misc/screengrab-3.3.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[processviewer]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=x11-misc/qps-2.14.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-runner-2.5.0 ~amd64
+# required by lxqt-base/lxqt-runner-2.5.0::gentoo
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-globalkeys-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[sudo]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-sudo-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[desktop-portal]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=gui-libs/xdg-desktop-portal-lxqt-1.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[archiver]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=app-arch/lxqt-archiver-1.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[lximage]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=media-gfx/lximage-qt-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[policykit]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-policykit-2.5.0 ~amd64
+# required by lxqt-base/lxqt-sudo-2.5.0::gentoo
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[sudo]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/liblxqt-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[powermanagement]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-powermanagement-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[filemanager]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=x11-misc/pcmanfm-qt-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[about]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-about-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-notificationd-2.5.0 ~amd64
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=lxqt-base/lxqt-panel-2.5.1 ~amd64
+# required by lxqt-base/lxqt-session-2.5.0::gentoo
+# required by lxqt-base/lxqt-wayland-session-0.4.0::gentoo
+# required by lxqt-base/lxqt-meta-2.5.0::gentoo[wayland]
+# required by =lxqt-base/lxqt-meta-2.5.0 (argument)
+=app-misc/qtxdg-tools-4.5.0 ~amd64
