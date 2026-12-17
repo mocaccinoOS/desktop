@@ -67,3 +67,5 @@
 # required by lxqt-base/lxqt-meta-2.5.0::gentoo[wayland]
 # required by =lxqt-base/lxqt-meta-2.5.0 (argument)
 =app-misc/qtxdg-tools-4.5.0 ~amd64
+
+=x11-libs/libfm-qt-2.5.0 ~amd64
