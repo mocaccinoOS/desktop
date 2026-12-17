@@ -13,6 +13,8 @@ steps:
 # set default style
 - install -Dm644 files/lxqt.conf /etc/xdg/lxqt/lxqt.conf
 - install -Dm644 files/settings.conf /etc/xdg/pcmanfm-qt/lxqt/settings.conf
+# use labwc's built-in window buttons instead of Vent
+- sed -i '/<name>Vent<\/name>/d' /usr/share/lxqt/wayland/labwc/rc.xml
 {{ template "pkglist_end" . }}
 requires:
 - category: "layers"
