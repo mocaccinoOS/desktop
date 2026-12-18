@@ -8,7 +8,7 @@ description: "Systems programming language originally developed by Mozilla"
 labels:
   emerge.jobs: "3"
   emerge.packages: >-
-    dev-lang/rust-bin
+    dev-lang/rust-bin:1.100.0
 requires:
   - category: "layers"
     name: "system-x"
