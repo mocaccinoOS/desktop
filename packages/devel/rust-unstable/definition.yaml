@@ -1,6 +1,6 @@
 category: "devel"
 name: "rust-unstable"
-version: "1.100.0"
+version: 1.100.0+1
 uri:
   - https://www.rust-lang.org
 license: "MIT Apache-2.0"
