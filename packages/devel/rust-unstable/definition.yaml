@@ -1,0 +1,19 @@
+category: "devel"
+name: "rust-unstable"
+version: "1.100.0"
+uri:
+  - https://www.rust-lang.org
+license: "MIT Apache-2.0"
+description: "Systems programming language originally developed by Mozilla"
+labels:
+  emerge.jobs: "3"
+  emerge.packages: >-
+    dev-lang/rust-bin
+requires:
+  - category: "layers"
+    name: "system-x"
+    version: ">=0"
+provides:
+  - name: rust-bin
+    category: dev-lang
+    version: '>=0'
