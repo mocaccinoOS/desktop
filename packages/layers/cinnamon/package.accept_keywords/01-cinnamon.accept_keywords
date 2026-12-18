@@ -1,3 +1,4 @@
+app-arch/unfold ~amd64
 app-editors/xed ~amd64
 app-text/xreader ~amd64
 media-gfx/xviewer ~amd64
