@@ -19,7 +19,7 @@ prelude:
 {{ template "pkglist_begin" . }}
 steps:
 {{ template "portage_build_gentoo_binary" . }}
-- eselect repository remove haarp
+- eselect repository remove guru
 - eselect repository remove mocaccino-overlay
 - emerge -C app-eselect/eselect-repository
 {{ template "pkglist_end" . }}
