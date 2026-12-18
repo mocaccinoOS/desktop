@@ -338,7 +338,7 @@ packages:
         version: ">=0"
   - category: "kernel-modules"
     name: "logitech-trueforce-modules-lts"
-    version: "0.42.6+1"
+    version: 0.42.6+2
     uri:
       - https://github.com/mescon/logitech-trueforce-linux-driver
     license: "GPL-2"
@@ -393,7 +393,7 @@ packages:
         version: ">=0"
   - category: "kernel-modules"
     name: "logitech-trueforce-modules"
-    version: "0.42.6+1"
+    version: 0.42.6+2
     uri:
       - https://github.com/mescon/logitech-trueforce-linux-driver
     license: "GPL-2"
