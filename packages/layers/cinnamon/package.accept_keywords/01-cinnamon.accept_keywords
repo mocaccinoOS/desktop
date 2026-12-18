@@ -4,6 +4,3 @@ media-gfx/xviewer ~amd64
 x11-misc/pix ~amd64
 x11-terms/velocitty ~amd64
 x11-themes/xapp-symbolic-icon-theme ~amd64
-
-# custom ebuilds
-=gnome-extra/cinnamon-spices-extensions-9999 **

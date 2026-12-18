@@ -1,13 +1,13 @@
 category: "layers"
 name: "cinnamon"
-version: 6.6.9+16
+version: 6.6.9+17
 uri:
   - https://github.com/linuxmint/cinnamon-desktop
 license: "GPL-2+ FDL-1.1+ LGPL-2+"
 description: "A fork of GNOME Shell with layout similar to GNOME 2"
 labels:
   emerge.jobs: "3"
-  emerge.packages: "app-accessibility/caribou app-editors/xed::guru dev-libs/libtimezonemap dev-python/pexpect dev-python/ptyprocess dev-python/python3-xapp dev-python/python-pam gnome-extra/cinnamon gnome-extra/cinnamon-control-center gnome-extra/cinnamon-desktop gnome-extra/cinnamon-menus gnome-extra/cinnamon-screensaver gnome-extra/cinnamon-session gnome-extra/cinnamon-settings-daemon gnome-extra/cinnamon-spices-extensions gnome-extra/cjs gnome-extra/cinnamon-translations gnome-extra/nemo sys-apps/xdg-desktop-portal-xapp x11-misc/pix x11-terms/velocitty::mocaccino-overlay x11-terms/gnome-terminal::gentoo x11-wm/muffin"
+  emerge.packages: "app-accessibility/caribou app-editors/xed::guru dev-libs/libtimezonemap dev-python/pexpect dev-python/ptyprocess dev-python/python3-xapp dev-python/python-pam gnome-extra/cinnamon gnome-extra/cinnamon-control-center gnome-extra/cinnamon-desktop gnome-extra/cinnamon-menus gnome-extra/cinnamon-screensaver gnome-extra/cinnamon-session gnome-extra/cinnamon-settings-daemon gnome-extra/cjs gnome-extra/cinnamon-translations gnome-extra/nemo sys-apps/xdg-desktop-portal-xapp x11-misc/pix x11-terms/velocitty::mocaccino-overlay x11-terms/gnome-terminal::gentoo x11-wm/muffin"
 requires:
   - category: "layers"
     name: "gnome-common"
@@ -59,9 +59,6 @@ provides:
     category: gnome-extra
     version: '>=0'
   - name: cinnamon-settings-daemon
-    category: gnome-extra
-    version: '>=0'
-  - name: cinnamon-spices-extensions
     category: gnome-extra
     version: '>=0'
   - name: cinnamon-translations
