@@ -1,6 +1,6 @@
 category: "layers"
 name: "dwm"
-version: 6.8+41
+version: 6.8+42
 uri:
   - https://dwm.suckless.org
 license: "MIT"
