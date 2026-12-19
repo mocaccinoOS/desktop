@@ -2,17 +2,17 @@ packages:
   - &X
     name: "X"
     category: "buildbase"
-    version: 26.12+4
+    version: 26.12+5
     real_category: "layers"
     hidden: true
   - !!merge <<: *X
     real_category: "apps"
     name: "grub"
-    version: 26.12+5
+    version: 26.12+6
   - !!merge <<: *X
     real_category: "layers"
     name: "sys-fs"
-    version: 26.12+5
+    version: 26.12+6
   - !!merge <<: *X
     real_category: "layers"
     name: "kde-common"
