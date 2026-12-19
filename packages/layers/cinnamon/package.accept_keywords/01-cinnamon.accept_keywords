@@ -1,7 +1,9 @@
 app-arch/unfold ~amd64
 app-editors/xed ~amd64
+app-text/xepub ~amd64
 app-text/xreader ~amd64
 media-gfx/xviewer ~amd64
+sys-process/superlight ~amd64
 x11-misc/pix ~amd64
 x11-terms/velocitty ~amd64
 x11-themes/xapp-symbolic-icon-theme ~amd64
