@@ -1,6 +1,6 @@
 category: "themes"
 name: "cosmic"
-version: "26.10"
+version: "26.12"
 labels:
 requires:
   - category: "layers"
