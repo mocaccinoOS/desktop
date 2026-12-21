@@ -1,6 +1,6 @@
 category: "devel"
 name: "rust"
-version: "1.99.1"
+version: 1.99.1+1
 uri:
   - https://www.rust-lang.org
 license: "MIT Apache-2.0"
@@ -8,15 +8,24 @@ description: "Systems programming language originally developed by Mozilla"
 labels:
   emerge.jobs: "3"
   emerge.packages: >-
-    dev-lang/rust-bin:1.99.1
+    app-portage/pycargoebuild dev-lang/rust-bin:1.99.1 dev-python/license-expression dev-python/tomli
 requires:
   - category: "layers"
     name: "system-x"
     version: ">=0"
 provides:
+  - name: eselect-rust
+    category: app-eselect
+    version: '>=0'
+  - name: pycargoebuild
+    category: app-portage
+    version: '>=0'
   - name: rust-bin
     category: dev-lang
     version: '>=0'
-  - name: eselect-rust
-    category: app-eselect
+  - name: license-expression
+    category: dev-python
+    version: '>=0'
+  - name: tomli
+    category: dev-python
     version: '>=0'
