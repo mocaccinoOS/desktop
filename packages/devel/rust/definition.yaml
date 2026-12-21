@@ -23,6 +23,9 @@ provides:
   - name: rust-bin
     category: dev-lang
     version: '>=0'
+  - name: boolean-py
+    category: dev-python
+    version: '>=0'
   - name: license-expression
     category: dev-python
     version: '>=0'
