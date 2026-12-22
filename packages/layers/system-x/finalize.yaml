@@ -28,6 +28,7 @@ install:
 - "mos config-update update --interactive=false -p /etc/python-exec 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
 - "mos config-update update --interactive=false -p /etc/clang 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
 - "mos config-update update --interactive=false -p /etc/dnssec 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
+- "mos config-update update --interactive=false -p /etc/ssl/misc 2>&1 | grep -v -e '^ERROR: 0 errors' -e '^[[:space:]]*$' -e '^Latest changeset' -e '^Merging configuration' -e '^Unmerged configuration' || true"
 # Merge trivial changes first, so env.d updates are picked up by env-update below
 - etc-update -p
 - ldconfig
