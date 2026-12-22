@@ -22,8 +22,8 @@
 - ^/usr/lib/python.*/.*\.pyc$
 - ^/usr/lib/python.*/.*\.pyo$
 # Python test directories
-- ^/usr/lib/python.*/test
-- ^/usr/lib/python.*/tests
+- ^/usr/lib/python.*/test/
+- ^/usr/lib/python.*/tests/
 # Python egg-info
 - ^/usr/lib/python.*/.*\.egg-info
 # Perl packlist
