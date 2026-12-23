@@ -1,6 +1,6 @@
 category: "apps"
 name: "libva-intel-media-driver"
-version: 26.3.5-r2+5
+version: 26.3.5-r2+6
 uri:
   - https://github.com/intel/media-driver
 license: "MIT BSD no-source-code"
