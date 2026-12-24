@@ -1,6 +1,6 @@
 category: "apps"
 name: "xreader"
-version: "4.8.1"
+version: 4.8.1+1
 uri:
   - https://github.com/linuxmint/xreader
 license: "GPL-2+"
