@@ -1,6 +1,6 @@
 category: "apps"
 name: "crema"
-version: "0.1.0"
+version: 0.1.0+1
 uri:
   - https://codeberg.org/MocaccinoOS/Crema
 license: "GPL-3+"
