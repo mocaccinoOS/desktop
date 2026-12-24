@@ -1,0 +1,4 @@
+gui-apps/crema ~amd64
+
+# need rust 1.100.0
+dev-lang/rust-bin ~amd64

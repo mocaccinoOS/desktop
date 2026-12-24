@@ -1,0 +1,18 @@
+category: "apps"
+name: "crema"
+version: "0.1.0"
+uri:
+  - https://codeberg.org/MocaccinoOS/Crema
+license: "GPL-3+"
+description: "Wayland-native, desktop-independent display manager for MocaccinoOS"
+labels:
+  emerge.jobs: "1"
+  emerge.packages: "gui-apps/crema::mocaccino-overlay"
+provides:
+  - name: crema
+    category: gui-apps
+    version: '>=0'
+requires:
+  - category: "layers"
+    name: "wlroots"
+    version: ">=0"
