@@ -28,7 +28,7 @@ packages:
   - !!merge <<: *X
     real_category: "layers"
     name: "gnome-common"
-    version: 26.12+7
+    version: 26.12+8
   - !!merge <<: *X
     real_category: "layers"
     name: "qemu"
