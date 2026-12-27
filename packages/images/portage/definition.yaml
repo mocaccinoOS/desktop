@@ -1,11 +1,11 @@
 category: "layers"
 name: "gentoo-portage"
-version: "0.20261223"
+version: "0.20261227"
 license: "GPL-2"
 description: "A snapshot of the official Gentoo Portage ebuild repository tree, providing the package recipes, dependency graphs, and build metadata needed to compile layers on MocaccinoOS"
 labels:
   autobump.strategy: git_hash
-  git.hash: "4408dd756878844cad9c11310c8d49331e5db67e"
+  git.hash: "baf472dc8e163e88fb57e808d9c5351d289e4ce7"
   github.owner: gentoo
   github.repo: gentoo
 hidden: true

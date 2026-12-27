@@ -1,7 +1,7 @@
 packages:
   - &base
     name: "core-devel"
-    version: "0.20261223"
+    version: "0.20261227"
     category: "layers"
     package: "core"
 #  - <<: *base
