@@ -16,6 +16,7 @@ dev-libs/libxmlb introspection
 dev-python/pillow lcms truetype webp
 dev-python/pygobject introspection
 gui-libs/gtk vulkan
+gui-libs/gtk4-layer-shell introspection vala
 # disable extra to free up 300MB
 media-fonts/noto -cjk -extra
 media-gfx/graphite2 perl
