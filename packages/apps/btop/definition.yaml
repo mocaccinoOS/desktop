@@ -18,5 +18,5 @@ provides:
     version: '>=0'
 requires:
   - category: "layers"
-    name: "system-x"
+    name: "core"
     version: ">=0"

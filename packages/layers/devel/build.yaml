@@ -1,5 +1,5 @@
 includes:
-{{ if contains "system-x" .Values.name }}
+{{ if contains "core" .Values.name }}
 - /etc/portage/.*
 {{- end}}
 - /usr$

@@ -12,7 +12,7 @@ labels:
   description: "Cross platform Make"
 requires:
   - category: "layers"
-    name: "system-x"
+    name: "core"
     version: ">=0"
 provides:
   - name: app-crypt

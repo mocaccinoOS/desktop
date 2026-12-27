@@ -24,7 +24,7 @@ steps:
 - for d in /usr/lib/firmware/*/; do qlist -IRv sys-kernel/linux-firmware > /usr/share/mocaccino/packagelists/firmware-$(basename "$d")-{{ .Values.version }}.pkglist; done
 requires:
 - category: "layers"
-  name: "system-x"
+  name: "core"
   version: ">=0"
 includes:
 - ^/usr/lib/firmware/.*\..*

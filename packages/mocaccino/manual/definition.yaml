@@ -8,5 +8,5 @@ description: "The official MocaccinoOS Desktop Manual, providing guidance on sys
 labels:
 requires:
   - category: "layers"
-    name: "system-x"
+    name: "core"
     version: ">=0"

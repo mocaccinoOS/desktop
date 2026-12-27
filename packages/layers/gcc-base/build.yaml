@@ -84,6 +84,6 @@ excludes:
 - ^/var/log
 unpack: true
 requires:
-- name: system-x
+- name: core
   version: ">=0"
   category: layers

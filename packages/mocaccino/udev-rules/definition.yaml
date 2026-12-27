@@ -5,7 +5,7 @@ description: "Essential rules for udev to dynamically manage device nodes in /de
 labels:
 requires:
   - category: "layers"
-    name: "system-x"
+    name: "core"
     version: ">=0"
   - category: "mocaccino"
     name: "cli"

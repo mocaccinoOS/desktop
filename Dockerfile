@@ -11,7 +11,7 @@ RUN repository/mocaccino-repository-index
 RUN repository/luet
 RUN repository/mocaccino-desktop
 RUN repository/mocaccino-os-commons
-RUN layers/system-x
+RUN layers/core
 
 SHELL ["/bin/sh", "-c"]
 RUN rm -rf /var/cache/luet/packages/ /var/cache/luet/repos/

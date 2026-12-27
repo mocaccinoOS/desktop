@@ -5,7 +5,7 @@ description: "Default Polkit (PolicyKit) rules and authorization policies to man
 labels:
 requires:
   - category: "layers"
-    name: "system-x"
+    name: "core"
     version: ">=0"
   - category: "mocaccino"
     name: "cli"

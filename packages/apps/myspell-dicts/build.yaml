@@ -10,5 +10,5 @@ steps:
 {{ template "pkglist_end" . }}
 requires:
 - category: "layers"
-  name: "system-x"
+  name: "core"
   version: ">=0"

@@ -5,7 +5,7 @@ packages:
   description: "Virtual package"
   requires:
   - &dep
-    name: system-x
+    name: core
     category: "layers"
     version: ">=0"
 - category: "utils"
@@ -50,7 +50,7 @@ packages:
   - category: "apps"
     name: "woeusb-ng"
     version: ">=0"
-# The following might not be shipped by system-x yet. But required by unattended-installer (which right now it's not supposed to work)
+# The following might not be shipped by core yet. But required by unattended-installer (which right now it's not supposed to work)
 - category: "networking"
   name: "iptables"
   version: "1"
@@ -725,4 +725,24 @@ packages:
   requires:
   - category: "firmware"
     name: "vxge"
+    version: ">=0"
+
+# Renamed from layers/system-x to layers/core
+- category: "layers"
+  name: "system-x"
+  version: "1"
+  description: "Virtual package"
+  requires:
+  - category: "layers"
+    name: "core"
+    version: ">=0"
+
+# Renamed from layers/system-x-devel to layers/core-devel
+- category: "layers"
+  name: "system-x-devel"
+  version: "1"
+  description: "Virtual package"
+  requires:
+  - category: "layers"
+    name: "core-devel"
     version: ">=0"

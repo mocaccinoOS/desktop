@@ -1,9 +1,9 @@
 packages:
   - &base
-    name: "system-x-devel"
+    name: "core-devel"
     version: "0.20261223"
     category: "layers"
-    package: "system-x"
+    package: "core"
 #  - <<: *base
 #    name: sys-fs-devel
 #    package: "sys-fs"

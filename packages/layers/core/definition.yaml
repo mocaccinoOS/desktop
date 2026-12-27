@@ -1,5 +1,5 @@
 category: "layers"
-name: "system-x"
+name: "core"
 version: "0.20261223"
 gcc_version: "16"
 python_version: "3.14"
