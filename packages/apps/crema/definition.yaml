@@ -1,8 +1,8 @@
 category: "apps"
 name: "crema"
-version: 0.1.0+2
+version: 0.1.0+3
 uri:
-  - https://codeberg.org/MocaccinoOS/Crema
+  - https://github.com/joostruis/crema
 license: "GPL-3+"
 description: "Wayland-native, desktop-independent display manager for MocaccinoOS"
 labels:
