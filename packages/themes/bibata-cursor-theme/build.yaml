@@ -5,10 +5,12 @@ env:
 prelude:
 {{ template "portage_copy_package_files" . }}
 - emerge -1 app-eselect/eselect-repository
-- eselect repository enable wayland-desktop
-- emaint sync -r wayland-desktop
+- eselect repository enable mocaccino-overlay
+- emaint sync -r mocaccino-overlay
+{{ template "pkglist_begin" . }}
 steps:
 {{ template "portage_build" . }}
+{{ template "pkglist_end" . }}
 requires:
 - category: "layers"
   name: "core"
