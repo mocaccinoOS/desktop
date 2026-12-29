@@ -8,7 +8,7 @@ description: "Material based cursor theme"
 labels:
   emerge.jobs: "1"
   emerge.packages: >-
-    x11-themes/bibata-cursor-theme::wayland-desktop
+    x11-themes/bibata-cursor-theme::mocaccino-overlay
 requires:
   - category: "layers"
     name: "core"
