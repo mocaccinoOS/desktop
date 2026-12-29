@@ -8,3 +8,56 @@ sys-process/superlight ~amd64
 x11-misc/pix ~amd64
 x11-terms/velocitty ~amd64
 x11-themes/xapp-symbolic-icon-theme ~amd64
+
+# Want Cinnamon 6.8
+dev-util/spirv-llvm-translator:21 ~amd64# required by gnome-extra/cinnamon-6.8.7::gentoo[python_single_target_python3_14]
+# required by @selected
+# required by @world (argument)
+=dev-python/python3-xapp-3.0.7 ~amd64
+# required by gnome-extra/cinnamon-control-center-6.8.1::gentoo
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-desktop-6.8.4 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=sys-apps/xdg-desktop-portal-xapp-1.2.4 ~amd64
+# required by x11-misc/pix-3.4.15::mocaccino-overlay
+# required by @selected
+# required by @world (argument)
+=x11-libs/xapp-3.4.5 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-settings-daemon-6.8.5 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=x11-wm/muffin-6.8.9 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-session-6.8.1 ~amd64
+# required by gnome-extra/cinnamon-control-center-6.8.1::gentoo
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-menus-6.8.0 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-screensaver-6.8.2 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/nemo-6.8.7 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo[nls]
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-translations-6.8.3 ~amd64
+# required by gnome-extra/cinnamon-6.8.7::gentoo
+# required by @selected
+# required by @world (argument)
+=gnome-extra/cinnamon-control-center-6.8.1 ~amd64
+# required by =gnome-extra/cinnamo
