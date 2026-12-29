@@ -60,4 +60,4 @@ dev-util/spirv-llvm-translator:21 ~amd64# required by gnome-extra/cinnamon-6.8.7
 # required by @selected
 # required by @world (argument)
 =gnome-extra/cinnamon-control-center-6.8.1 ~amd64
-# required by =gnome-extra/cinnamo
+# required by =gnome-extra/cinnamon
