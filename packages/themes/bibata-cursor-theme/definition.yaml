@@ -1,0 +1,19 @@
+category: "themes"
+name: "bibata-cursor-theme"
+version: "2.0.7"
+uri:
+  - https://github.com/ful1e5/Bibata_Cursor
+license: "GPL-3"
+description: "Material based cursor theme"
+labels:
+  emerge.jobs: "1"
+  emerge.packages: >-
+    x11-themes/bibata-cursor-theme::wayland-desktop
+requires:
+  - category: "layers"
+    name: "core"
+    version: ">=0"
+provides:
+  - name: bibata-cursor-theme
+    category: x11-themes
+    version: '>=0'

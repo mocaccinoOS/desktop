@@ -1,0 +1,15 @@
+excludes:
+{{ template "portage_excludes" }}
+env:
+{{ template "portage_env" . }}
+prelude:
+{{ template "portage_copy_package_files" . }}
+- emerge -1 app-eselect/eselect-repository
+- eselect repository enable wayland-desktop
+- emaint sync -r wayland-desktop
+steps:
+{{ template "portage_build" . }}
+requires:
+- category: "layers"
+  name: "core"
+  version: ">=0"
