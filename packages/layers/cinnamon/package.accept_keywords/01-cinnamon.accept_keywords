@@ -10,6 +10,7 @@ x11-terms/velocitty ~amd64
 x11-themes/xapp-symbolic-icon-theme ~amd64
 
 # Want Cinnamon 6.8
+=gnome-extra/cinnamon-6.8.7 ~amd64
 dev-util/spirv-llvm-translator:21 ~amd64# required by gnome-extra/cinnamon-6.8.7::gentoo[python_single_target_python3_14]
 # required by @selected
 # required by @world (argument)
