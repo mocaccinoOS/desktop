@@ -1,6 +1,6 @@
 category: "apps"
 name: "crema"
-version: 0.1.0+7
+version: 0.1.0+8
 uri:
   - https://github.com/joostruis/crema
 license: "GPL-3+"
