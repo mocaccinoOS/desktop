@@ -1,0 +1,241 @@
+
+#!/usr/bin/env python3
+
+import json
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+THEME_DIR = Path("/usr/share/crema/themes")
+CONFIG = Path("/etc/crema/crema.toml")
+
+
+def load_themes():
+    themes = []
+
+    for path in sorted(THEME_DIR.glob("*.json")):
+        try:
+            with path.open(encoding="utf-8") as f:
+                data = json.load(f)
+
+            themes.append({
+                "file": path,
+                "id": path.stem,
+                "name": data.get("name", path.stem),
+            })
+
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"Warning: cannot load {path.name}: {e}",
+                  file=sys.stderr)
+
+    return themes
+
+
+def active_theme():
+    if not CONFIG.exists():
+        return None
+
+    content = CONFIG.read_text(encoding="utf-8")
+
+    match = re.search(
+        r"(?ms)^\[greeter\]\s*\n(.*?)(?=^\[|\Z)",
+        content
+    )
+
+    if not match:
+        return None
+
+    theme = re.search(
+        r'(?m)^\s*theme\s*=\s*"([^"]+)"',
+        match.group(1)
+    )
+
+    return theme.group(1) if theme else None
+
+
+def list_themes(themes):
+    active = active_theme()
+
+    print("Available themes:\n")
+
+    for index, theme in enumerate(themes, 1):
+        marker = "*" if active == str(theme["file"]) else " "
+        print(f"  [{index}] {marker} {theme['name']}")
+
+    print("\n * = active theme")
+
+
+def show_theme(themes):
+    active = active_theme()
+
+    for theme in themes:
+        if active == str(theme["file"]):
+            print(f"{theme['name']} ({theme['id']})")
+            return 0
+
+    print("No matching active theme configured.")
+    return 1
+
+
+def resolve_theme(themes, selection):
+    for index, theme in enumerate(themes, 1):
+        if selection in (
+            str(index),
+            theme["id"],
+            theme["name"],
+            theme["file"].name,
+            str(theme["file"]),
+        ):
+            return theme
+
+    return None
+
+
+def set_theme(themes, selection):
+    theme = resolve_theme(themes, selection)
+
+    if theme is None:
+        print(f"Error: theme '{selection}' not found.",
+              file=sys.stderr)
+        return 1
+
+    # Validate the selected JSON theme.
+    try:
+        with theme["file"].open(encoding="utf-8") as f:
+            json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        print(f"Error: invalid theme: {e}", file=sys.stderr)
+        return 1
+
+    if not CONFIG.exists():
+        print(f"Error: configuration not found: {CONFIG}",
+              file=sys.stderr)
+        return 1
+
+    content = CONFIG.read_text(encoding="utf-8")
+    new_value = f'theme = "{theme["file"]}"'
+
+    greeter = re.search(
+        r"(?ms)^\[greeter\]\s*\n(.*?)(?=^\[|\Z)",
+        content
+    )
+
+    if greeter:
+        section = greeter.group(0)
+
+        if re.search(r"(?m)^\s*theme\s*=", section):
+            section = re.sub(
+                r'(?m)^\s*theme\s*=.*$',
+                new_value,
+                section,
+                count=1
+            )
+        else:
+            section = section.rstrip("\n") + "\n" + new_value + "\n"
+
+        content = (
+            content[:greeter.start()]
+            + section
+            + content[greeter.end():]
+        )
+    else:
+        content += f"\n[greeter]\n{new_value}\n"
+
+    # Write configuration atomically.
+    stat = CONFIG.stat()
+
+    fd, temporary = tempfile.mkstemp(
+        prefix=".crema.toml.",
+        dir=CONFIG.parent
+    )
+
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+
+        os.chmod(temporary, stat.st_mode)
+        os.chown(temporary, stat.st_uid, stat.st_gid)
+        os.replace(temporary, CONFIG)
+
+    except Exception:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+        raise
+
+    print(f"Selected theme: {theme['name']}")
+    return 0
+
+
+def interactive(themes):
+    list_themes(themes)
+
+    try:
+        selection = input("\nSelect a theme [1-{}]: ".format(
+            len(themes)
+        )).strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return 1
+
+    if not selection:
+        print("No theme selected.")
+        return 1
+
+    return set_theme(themes, selection)
+
+
+def usage():
+    print("""Usage: crema-theme <command> [theme]
+
+Commands:
+  list              List available themes
+  show              Show the active theme
+  set <theme>       Select a theme
+  help              Show this help
+
+Theme can be specified by:
+  - Number from the theme list
+  - Theme name
+  - Theme filename
+  - Theme ID
+
+Running without arguments starts interactive selection.
+""")
+
+
+def main():
+    themes = load_themes()
+
+    if not themes:
+        print("Error: no themes found.", file=sys.stderr)
+        return 1
+
+    if len(sys.argv) == 1:
+        return interactive(themes)
+
+    command = sys.argv[1]
+
+    if command == "list":
+        list_themes(themes)
+        return 0
+
+    if command == "show":
+        return show_theme(themes)
+
+    if command == "set" and len(sys.argv) == 3:
+        return set_theme(themes, sys.argv[2])
+
+    if command in ("help", "--help", "-h"):
+        usage()
+        return 0
+
+    usage()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
