@@ -1,0 +1,44 @@
+{
+  "name": "Marek Light Trails",
+  "brand": "MocaccinoOS",
+  "colors": {
+    "bg_top": "#0E1622",
+    "bg_bottom": "#070B12",
+    "surface": "#142231E6",
+    "surface_hover": "#1E3348",
+    "border": "#34506A",
+    "text": "#EDF4F8",
+    "text_muted": "#9FB2C4",
+    "accent": "#4ECAD6",
+    "accent_hover": "#74DAE2",
+    "accent_text": "#08181C",
+    "field_bg": "#0D1926",
+    "field_focus": "#4ECAD6",
+    "danger": "#E86A6A"
+  },
+  "shape": {
+    "card_radius": 24.0,
+    "control_radius": 14.0
+  },
+  "font": {
+    "family": ["Inter", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Cantarell", "Roboto", "Open Sans", "Ubuntu"],
+    "base_size": 14.0,
+    "clock_size": 72.0
+  },
+  "layout": {
+    "card_width": 420.0,
+    "avatar_size": 88.0
+  },
+  "clock": {
+    "time_format": "%H:%M",
+    "date_format": null
+  },
+  "background": {
+    "image": "wallpapers/pexels-marek-piwnicki.jpg",
+    "fit": "cover",
+    "tint": "#080C149E",
+    "artist": "Marek Piwnicki",
+    "artist_url": "https://www.pexels.com/photo/red-green-and-blue-lights-8738447/",
+    "license": "Pexels License"
+  }
+}
