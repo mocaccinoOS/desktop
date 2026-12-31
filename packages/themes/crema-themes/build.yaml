@@ -8,3 +8,5 @@ prelude:
 steps:
   - install -m 0644 files/pexels-pachon.json /crema-themes/usr/share/crema/themes/
   - install -m 0644 files/wallpapers/pexels-pachon-in-motion.jpg /crema-themes/usr/share/crema/themes/wallpapers/
+  - install -m 0644 files/merlin-lightpainting.json /crema-themes/usr/share/crema/themes/
+  - install -m 0644 files/wallpapers/pexels-merlin.jpg /crema-themes/usr/share/crema/themes/wallpapers/

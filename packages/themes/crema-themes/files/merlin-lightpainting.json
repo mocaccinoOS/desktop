@@ -1,0 +1,41 @@
+{
+  "name": "Merlin Lightpainting",
+  "brand": "MocaccinoOS",
+  "colors": {
+    "bg_top": "#150F2B",
+    "bg_bottom": "#0B0A1B",
+    "surface": "#17233BE6",
+    "surface_hover": "#223653",
+    "border": "#35516D",
+    "text": "#EDF4F4",
+    "text_muted": "#9FB7C4",
+    "accent": "#55B8C2",
+    "accent_hover": "#72D0D6",
+    "accent_text": "#0B1A24",
+    "field_bg": "#101B2E",
+    "field_focus": "#55B8C2",
+    "danger": "#E86A6A"
+  },
+  "shape": {
+    "card_radius": 24.0,
+    "control_radius": 14.0
+  },
+  "font": {
+    "family": ["Inter", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Cantarell", "Roboto", "Open Sans", "Ubuntu"],
+    "base_size": 14.0,
+    "clock_size": 72.0
+  },
+  "layout": {
+    "card_width": 420.0,
+    "avatar_size": 88.0
+  },
+  "clock": {
+    "time_format": "%H:%M",
+    "date_format": null
+  },
+  "background": {
+    "image": "wallpapers/pexels-merlin.jpg",
+    "fit": "cover",
+    "tint": "#0C0A1E9E"
+  }
+}

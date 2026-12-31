@@ -1,10 +1,10 @@
 category: "themes"
 name: "crema-themes"
-version: "0.1.0"
+version: "0.1.0+1"
 uri:
   - https://github.com/joostruis/crema
 license: "GPL-3 Pexels License"
-description: "Extra themes for the Crema display manager (Pexels Pachon)"
+description: "Extra themes for the Crema display manager (Pexels Pachon, Merlin Lightpainting)"
 requires:
   - category: "apps"
     name: "crema"
