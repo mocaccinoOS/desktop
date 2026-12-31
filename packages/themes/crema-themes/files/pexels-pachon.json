@@ -1,0 +1,41 @@
+{
+  "name": "Pexels Pachon",
+  "brand": "MocaccinoOS",
+  "colors": {
+    "bg_top": "#2A0D18",
+    "bg_bottom": "#14070F",
+    "surface": "#2A111FE6",
+    "surface_hover": "#3C1A2A",
+    "border": "#6B3140",
+    "text": "#F8ECE4",
+    "text_muted": "#CFB0AC",
+    "accent": "#F0835C",
+    "accent_hover": "#F7A27A",
+    "accent_text": "#2A0D18",
+    "field_bg": "#1D0A13",
+    "field_focus": "#F0835C",
+    "danger": "#E5534B"
+  },
+  "shape": {
+    "card_radius": 24.0,
+    "control_radius": 14.0
+  },
+  "font": {
+    "family": ["Inter", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Cantarell", "Roboto", "Open Sans", "Ubuntu"],
+    "base_size": 14.0,
+    "clock_size": 72.0
+  },
+  "layout": {
+    "card_width": 420.0,
+    "avatar_size": 88.0
+  },
+  "clock": {
+    "time_format": "%H:%M",
+    "date_format": null
+  },
+  "background": {
+    "image": "wallpapers/pexels-pachon-in-motion.jpg",
+    "fit": "cover",
+    "tint": "#1E0710A8"
+  }
+}
