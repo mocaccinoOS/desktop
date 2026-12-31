@@ -36,6 +36,9 @@
   "background": {
     "image": "wallpapers/pexels-pachon-in-motion.jpg",
     "fit": "cover",
-    "tint": "#1E0710A8"
+    "tint": "#1E0710A8",
+    "artist": "Pachon in Motion",
+    "artist_url": "https://www.pexels.com/photo/dynamic-abstract-digital-light-burst-30547579/",
+    "license": "Pexels License"
   }
 }
