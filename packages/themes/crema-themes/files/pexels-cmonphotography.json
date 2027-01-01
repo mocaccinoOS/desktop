@@ -1,0 +1,44 @@
+{
+  "name": "Mountains during dawn",
+  "brand": "MocaccinoOS",
+  "colors": {
+    "bg_top": "#3A2E44",
+    "bg_bottom": "#1A1620",
+    "surface": "#241E2B",
+    "surface_hover": "#2E2736",
+    "border": "#3F3648",
+    "text": "#F2EDF5",
+    "text_muted": "#A99FB3",
+    "accent": "#E8A08C",
+    "accent_hover": "#F2B5A3",
+    "accent_text": "#1A1620",
+    "field_bg": "#1E1924",
+    "field_focus": "#4A3F55",
+    "danger": "#E5484D"
+  },
+  "shape": {
+    "card_radius": 16.0,
+    "control_radius": 8.0
+  },
+  "font": {
+    "family": ["Inter", "Noto Sans", "DejaVu Sans"],
+    "base_size": 16.0,
+    "clock_size": 64.0
+  },
+  "layout": {
+    "card_width": 420.0,
+    "avatar_size": 96.0
+  },
+  "clock": {
+    "time_format": "%H:%M",
+    "date_format": null
+  },
+  "background": {
+    "image": "wallpapers/pexels-cmonphotography.jpg",
+    "fit": "cover",
+    "tint": "#14101A66",
+    "artist": "Simon Rizzi",
+    "artist_url": "https://www.pexels.com/photo/silhouette-of-mountains-during-dawn-1809644/",
+    "license": "Pexels License"
+  }
+}
